@@ -247,10 +247,25 @@ Add rustdoc comments to all public items and include module-level documentation 
 
 ---
 
-## Open Questions
+## Decisions (formerly open questions)
 
-1. **Weighted averages**: Should we support day-count weighting instead of simple arithmetic averages? (e.g., months have different lengths)
+This note is the original design; `src/interpolation.rs` is the reference for
+the current behaviour. The three questions it left open are settled:
 
-2. **Multiple passes**: If the curve has nested covers (Year → Quarter → Month), should interpolation cascade automatically?
+1. **Weighted averages — no.** A cover is the plain arithmetic average of its
+   partition elements; there is no day-count weighting, and none is planned
+   (decided 2026-12-07). Monthly futures strips (e.g. Brent) are quoted that
+   way.
 
-3. **Conflict resolution**: If a finer tenor exists but contradicts the cover constraint, should we error or overwrite?
+2. **Multiple passes — yes, finest-first.** `interpolate_from_covers` takes
+   every tenor coarser than the target as a cover and processes them
+   finest-first: a quarter fills its missing months before the year does, and
+   the year only distributes over what is still missing. Nested covers
+   (Year → Quarter → Month) need one call.
+
+3. **Conflict resolution — error, never overwrite.** Points already on the
+   curve are kept as they are. If, after filling, a cover differs from its
+   partition's average by more than `tolerance`, the call fails with
+   `InterpolationError::InconsistentCurve` and every point it added is removed
+   again (since 0.3.0). NaN or infinite values fail up front with
+   `InterpolationError::NonFiniteValue`.
