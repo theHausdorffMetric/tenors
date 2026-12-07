@@ -7,6 +7,10 @@ breaking changes bump the minor version.
 
 ## [Unreleased]
 
+### Changed
+- `jiff` requirement raised from 1.0.2 to 1.1 (the lockfile was already on
+  1.1.0). No API change.
+
 ## [0.3.0] - 2026-11-23
 
 Breaking: the date type, the serde output, the short-year rule and the

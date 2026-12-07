@@ -1087,7 +1087,7 @@ mod tests {
             Tenor::half_month_from_ymh0(2024, 11, 1).last_day(),
             Some(date(2024, 12, 31))
         );
-        // outside chrono's range: None, no panic
+        // outside jiff's range (years -9999..=9999): None, no panic
         assert_eq!(Tenor::year_from_y(300_000).first_day(), None);
         assert_eq!(Tenor::new(TenorType::Month, isize::MAX).last_day(), None);
     }
