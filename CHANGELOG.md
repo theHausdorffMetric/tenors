@@ -7,9 +7,14 @@ breaking changes bump the minor version.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
 ### Changed
 - `jiff` requirement raised from 1.0.2 to 1.1 (the lockfile was already on
   1.1.0). No API change.
+- Dependencies refreshed (`Cargo.lock` only), including serde_json 1.0.157
+  for RUSTSEC-2026-0649 and RUSTSEC-2026-0650; serde_json is a
+  dev-dependency here, so the published library was never affected.
 
 ## [0.3.0] - 2026-11-23
 
@@ -138,7 +143,8 @@ format change.
 
 First release.
 
-[Unreleased]: https://github.com/theHausdorffMetric/tenors/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/theHausdorffMetric/tenors/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/theHausdorffMetric/tenors/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/theHausdorffMetric/tenors/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/theHausdorffMetric/tenors/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/theHausdorffMetric/tenors/releases/tag/v0.1.0
